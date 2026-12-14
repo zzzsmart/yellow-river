@@ -1,0 +1,1218 @@
+/* ==========================================================
+   LOW CLOSET · 大地色系松弛感衣橱
+   个人作业：HTML / CSS / JS 三分离（样式独立文件）
+   内容覆盖：语义化排版 · 卡片美化与 hover · Flex/Grid 布局
+             移动优先响应式 · 纯 CSS 过渡动画
+   ========================================================== */
+
+/* ---------- 1. 设计规范变量（配色 / 字体 / 间距） ---------- */
+:root {
+    --bg: #f4f0e9;
+    --bg-soft: #ece5d9;
+    --card: #fffdf9;
+    --ink: #2e2a24;
+    --sub: #6f6558;
+    --line: #ddd3c4;
+    --accent: #8a7457;
+    --accent-dark: #6b583f;
+    --shadow: 0 10px 30px rgba(46, 42, 36, 0.12);
+    --radius: 16px;
+    --font-title: "Noto Serif SC", "Songti SC", serif;
+    --font-body: "Noto Sans SC", "Microsoft Yahei", sans-serif;
+    --container: 1180px;
+}
+
+/* ---------- 2. 基础重置 ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ---------- 3. 通用排版 ---------- */
+.eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-title);
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+}
+
+h1 em {
+    font-style: normal;
+    color: var(--accent);
+}
+
+h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.section-head {
+    max-width: 620px;
+    margin-bottom: 40px;
+}
+
+.section-sub {
+    color: var(--sub);
+    margin-top: 8px;
+}
+
+/* ---------- 4. 顶部导航（sticky 吸顶 + Flex） ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(244, 240, 233, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-title);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.brand-mark {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-links a {
+    font-size: 15px;
+    color: var(--sub);
+    position: relative;
+    padding: 4px 0;
+    transition: color 0.25s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.25s ease;
+}
+
+.nav-links a:hover {
+    color: var(--ink);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* 汉堡按钮（默认桌面隐藏，移动端显示） */
+.menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.menu-btn span {
+    width: 24px;
+    height: 2px;
+    background: var(--ink);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-btn.is-open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-btn.is-open span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-btn.is-open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- 5. Hero 首屏（左右布局） ---------- */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 48px;
+    align-items: center;
+    padding-top: 64px;
+    padding-bottom: 80px;
+}
+
+.hero-text .lead {
+    margin: 22px 0 30px;
+    color: var(--sub);
+    max-width: 440px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-size: 15px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-solid {
+    background: var(--ink);
+    color: #fff;
+}
+
+.btn-solid:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.btn-ghost {
+    border: 1px solid var(--line);
+    color: var(--ink);
+}
+
+.btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.hero-media {
+    position: relative;
+}
+
+.hero-media img {
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    object-fit: cover;
+    aspect-ratio: 16 / 11;
+}
+
+.hero-media figcaption {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--sub);
+}
+
+/* ---------- 6. 三栏网格（规范 / 卡片） ---------- */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+/* 规范卡片 */
+.spec-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+}
+
+.spec-card p {
+    color: var(--sub);
+    font-size: 15px;
+}
+
+/* 配色色板 */
+.swatches {
+    display: flex;
+    gap: 12px;
+    margin: 14px 0 18px;
+}
+
+.swatches li {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--c);
+    border: 1px solid rgba(46, 42, 36, 0.15);
+}
+
+.dot-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+    color: var(--sub);
+}
+
+.dot-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* ---------- 7. 系列卡片（hover 上浮 + 图片缩放） ---------- */
+.cards {
+    margin-top: 10px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow);
+}
+
+.card-media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+}
+
+.card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover .card-media img {
+    transform: scale(1.06);
+}
+
+.tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 5px 12px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    background: rgba(255, 253, 249, 0.9);
+    border-radius: 999px;
+    color: var(--accent-dark);
+}
+
+.card-body {
+    padding: 22px 24px 26px;
+}
+
+.card-body p {
+    color: var(--sub);
+    font-size: 15px;
+}
+
+.card-meta {
+    margin-top: 12px;
+    font-size: 13px !important;
+    color: var(--accent) !important;
+    letter-spacing: 0.05em;
+}
+
+/* ---------- 8. 衣橱细节（图文左右） ---------- */
+.detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.detail-media img {
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.detail-text p {
+    color: var(--sub);
+    margin-bottom: 16px;
+}
+
+/* ---------- 9. 页脚 ---------- */
+.site-footer {
+    background: var(--ink);
+    color: #e9e2d6;
+    margin-top: 40px;
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 48px 24px;
+}
+
+.footer-brand {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 24px;
+}
+
+.footer-links a {
+    color: #c9b89a;
+    transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+.copyright {
+    font-size: 13px;
+    color: #9c917f;
+}
+
+/* ---------- 10. 返回顶部按钮 ---------- */
+.back-top {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    background: var(--ink);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+.back-top.is-show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-top:hover {
+    background: var(--accent-dark);
+}
+
+/* ---------- 11. 滚动淡入动画（初始态，JS 加 .in） ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- 12. 响应式：平板（≤900px） ---------- */
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding-top: 40px;
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .detail {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .detail-media {
+        order: -1;
+    }
+}
+
+/* ---------- 13. 响应式：手机（≤640px） ---------- */
+@media (max-width: 640px) {
+    .section {
+        padding: 56px 0;
+    }
+
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    /* 显示汉堡按钮，菜单改为下拉折叠 */
+    .menu-btn {
+        display: flex;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease;
+    }
+
+    .nav-links.is-open {
+        max-height: 320px;
+    }
+
+    .nav-links li {
+        border-top: 1px solid var(--line);
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 16px 24px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+    }
+}
+
+
+/* ==========================================================
+   补充：新版 HTML 在首屏增加了 .hero-side 竖排期刊标签
+   （原样式表按“文字 + 图片”两列编写，多一个元素会把图片挤到第二行）
+   ========================================================== */
+.hero-side {
+    writing-mode: vertical-rl;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--sub);
+    align-self: center;
+    justify-self: center;
+    white-space: nowrap;
+}
+
+@media (min-width: 901px) {
+    .hero {
+        grid-template-columns: 64px 1fr 1.1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-side {
+        display: none;
+    }
+}
+
+
+/* ==========================================================
+   二期增补
+   1. 阅读进度条 / 屏幕阅读器辅助
+   2. 首屏轮播
+   3. 色带滚动条
+   4. 数据条
+   5. 设计规范板（字体层级 / 栅格 / 按钮）
+   6. 一周搭配（标签切换）
+   7. 面料质感（纯 CSS 纹理）
+   8. FAQ 折叠面板
+   9. 留言与订阅
+   10. 导航当前栏目高亮
+   ========================================================== */
+
+/* ---------- 1. 进度条与辅助类 ---------- */
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--accent);
+    z-index: 100;
+    transition: width 0.1s linear;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* 交替底色区块 */
+.section-alt {
+    background: var(--bg-soft);
+}
+
+/* ---------- 2. 首屏轮播 ---------- */
+.carousel {
+    position: relative;
+}
+
+.carousel-viewport {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--bg-soft);
+    box-shadow: var(--shadow);
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.9s ease, transform 1.6s ease;
+}
+
+.slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 2;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slide-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 36px 20px 16px;
+    font-size: 13px;
+    color: #fdfaf4;
+    background: linear-gradient(to top, rgba(30, 26, 20, 0.72), rgba(30, 26, 20, 0));
+}
+
+.slide-caption b {
+    font-family: var(--font-title);
+    letter-spacing: 0.08em;
+}
+
+.carousel-ui {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.carousel-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 26px;
+    height: 3px;
+    padding: 0;
+    border: none;
+    background: var(--line);
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.dot.is-active {
+    width: 46px;
+    background: var(--accent);
+}
+
+.carousel-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.carousel-count {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--sub);
+}
+
+.carousel-count b {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.nav-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.nav-btn:hover {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+}
+
+/* ---------- 3. 色带滚动条 ---------- */
+.ticker {
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-soft);
+}
+
+.ticker-track {
+    display: flex;
+    gap: 36px;
+    width: max-content;
+    padding: 13px 0;
+    animation: ticker-move 32s linear infinite;
+}
+
+.ticker-track span {
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    white-space: nowrap;
+    color: var(--sub);
+}
+
+.ticker:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+@keyframes ticker-move {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* ---------- 4. 数据条 ---------- */
+.stats {
+    background: var(--ink);
+    color: #e9e2d6;
+}
+
+.stats-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding: 46px 24px;
+}
+
+.stat strong {
+    display: block;
+    font-family: var(--font-title);
+    font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+    line-height: 1.1;
+    color: #f4efe5;
+}
+
+.stat span {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: #a89b86;
+}
+
+/* ---------- 6. 一周搭配 ---------- */
+.week-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+}
+
+.week-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.week-tab {
+    flex: none;
+    padding: 9px 20px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--sub);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.week-tab:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.week-tab.is-active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+}
+
+.week-panel {
+    display: none;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    margin-top: 24px;
+    padding: 32px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.week-panel.is-active {
+    display: grid;
+    animation: fade-up 0.45s ease both;
+}
+
+.week-label {
+    margin-bottom: 10px;
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    color: var(--accent);
+}
+
+.week-panel h3 {
+    margin-bottom: 14px;
+}
+
+.week-note {
+    align-self: center;
+    padding-left: 28px;
+    border-left: 1px solid var(--line);
+    font-family: var(--font-title);
+    font-size: 1.02rem;
+    line-height: 1.9;
+    color: var(--sub);
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 7. 面料质感 ---------- */
+.materials {
+    margin-top: 8px;
+}
+
+.material {
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.material:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+.material-swatch {
+    height: 132px;
+}
+
+.swatch-linen {
+    background-color: #e7ddca;
+    background-image:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.5) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(90deg, rgba(120, 105, 84, 0.18) 0 1px, transparent 1px 4px);
+}
+
+.swatch-knit {
+    background-color: #a08a6d;
+    background-image:
+        radial-gradient(circle at 4px 4px, rgba(255, 255, 255, 0.28) 2px, transparent 2.5px),
+        radial-gradient(circle at 12px 12px, rgba(255, 255, 255, 0.18) 2px, transparent 2.5px);
+    background-size: 16px 16px, 16px 16px;
+}
+
+.swatch-denim {
+    background-color: #5b7a8a;
+    background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(-45deg, rgba(20, 30, 40, 0.18) 0 1px, transparent 1px 3px);
+}
+
+.material-body {
+    padding: 22px 24px 26px;
+}
+
+.material-body p {
+    font-size: 15px;
+    color: var(--sub);
+}
+
+/* ---------- 8. FAQ ---------- */
+.faq-wrap {
+    max-width: 900px;
+}
+
+.faq {
+    border-top: 1px solid var(--line);
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--line);
+}
+
+.faq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 22px 4px;
+    border: none;
+    background: none;
+    font-family: var(--font-title);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+}
+
+.faq-q::after {
+    content: "+";
+    flex: none;
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    color: var(--accent);
+    transition: transform 0.3s ease;
+}
+
+.faq-q[aria-expanded="true"]::after {
+    transform: rotate(45deg);
+}
+
+.faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
+
+.faq-a p {
+    max-width: 68ch;
+    padding: 0 4px 22px;
+    font-size: 15px;
+    color: var(--sub);
+}
+
+/* ---------- 9. 留言与订阅 ---------- */
+.quotes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.quote {
+    position: relative;
+    padding: 30px 26px 26px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.quote::before {
+    content: "“";
+    position: absolute;
+    top: 6px;
+    right: 20px;
+    font-family: var(--font-title);
+    font-size: 3.4rem;
+    line-height: 1;
+    color: var(--line);
+}
+
+.quote p {
+    font-family: var(--font-title);
+    font-size: 1.02rem;
+    line-height: 1.9;
+}
+
+.quote footer {
+    margin-top: 16px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+}
+
+.subscribe {
+    border-top: 1px solid var(--line);
+    background: var(--bg-soft);
+}
+
+.subscribe-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+    align-items: center;
+    padding: 64px 24px;
+}
+
+.subscribe-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.subscribe-form input {
+    flex: 1 1 220px;
+    padding: 13px 20px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+}
+
+.subscribe-form input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.subscribe-form .btn {
+    border: none;
+    cursor: pointer;
+}
+
+.form-hint {
+    flex-basis: 100%;
+    min-height: 20px;
+    margin: 2px 0 0 6px;
+    font-size: 13px;
+    color: var(--accent);
+}
+
+.form-hint.is-error {
+    color: #a1503c;
+}
+
+/* ---------- 10. 当前栏目高亮 ---------- */
+.nav-links a.is-current {
+    color: var(--ink);
+}
+
+.nav-links a.is-current::after {
+    width: 100%;
+}
+
+
+.text-link {
+    display: inline-block;
+    border-bottom: 1px solid transparent;
+    font-size: 14px;
+    color: var(--accent);
+    transition: border-color 0.25s ease;
+}
+
+.text-link:hover {
+    border-color: var(--accent);
+}
+
+.color-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.color-item {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.color-chip {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--c);
+    border: 1px solid rgba(46, 42, 36, 0.12);
+}
+
+.color-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.5;
+}
+
+.color-info b {
+    font-family: var(--font-title);
+    font-size: 1rem;
+}
+
+.color-info code {
+    font-family: var(--font-body);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+}
+
+.color-info span {
+    font-size: 12px;
+    color: var(--sub);
+}
+
+
+/* 卡片编号 */
+.card-num {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-family: var(--font-title);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: #fffdf9;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 11. 二期响应式 ---------- */
+@media (max-width: 900px) {
+    .stats-inner {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .week-panel {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 26px;
+    }
+
+    .week-note {
+        padding-top: 18px;
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--line);
+    }
+
+    .color-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .subscribe-inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 48px 24px;
+    }
+}
+
+@media (max-width: 640px) {
+    .quotes {
+        grid-template-columns: 1fr;
+    }
+
+    .color-list {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOW CLOSET · 大地色系松弛感衣橱</title>
+    <meta name="description" content="网页设计个人作业：HTML / CSS / JavaScript 三分离，大地色系极简穿搭杂志风展示页">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+</head>
+<body>
+
+    <!-- 顶部阅读进度条（JS 控制宽度） -->
+    <div id="progress" class="progress"></div>
+
+    <!-- ===== 顶部导航 ===== -->
+    <header class="site-header">
+        <nav class="nav container">
+            <a href="#hero" class="brand">
+                <span class="brand-mark"></span>
+                <span class="brand-name">LOW&nbsp;CLOSET</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#philosophy" data-nav="philosophy">理念</a></li>
+                <li><a href="#collection" data-nav="collection">系列</a></li>
+                <li><a href="#detail" data-nav="detail">细节</a></li>
+                <li><a href="#week" data-nav="week">一周搭配</a></li>
+                <li><a href="#fabric" data-nav="fabric">面料</a></li>
+                <li><a href="#faq" data-nav="faq">问答</a></li>
+                <li><a href="#contact" data-nav="contact">联系</a></li>
+            </ul>
+
+            <button id="menuBtn" class="menu-btn" aria-label="打开菜单" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ===== Hero 首屏：杂志大排版 + 三图自动轮播 ===== -->
+        <section id="hero" class="hero container">
+            <div class="hero-side" aria-hidden="true">AUTUMN · WINTER 2026</div>
+
+            <div class="hero-text">
+                <p class="eyebrow">日常通勤穿搭 · 低饱和大地色</p>
+                <h1>大地色系<br><em>松弛感</em><br>衣橱</h1>
+                <p class="lead">不追逐夸张的流行，只用米白、卡其、灰棕、藏青与牛仔蓝，搭出干净、耐看、可以反复穿着的日常造型。</p>
+                <div class="hero-actions">
+                    <a href="#collection" class="btn btn-solid">查看本季系列</a>
+                    <a href="#week" class="btn btn-ghost">一周怎么穿</a>
+                </div>
+            </div>
+
+            <!-- 轮播：三张首屏大图，自动播放可手动切换 -->
+            <div class="carousel" id="heroCarousel" role="group" aria-roledescription="轮播" aria-label="首屏造型大片">
+                <div class="carousel-viewport">
+                    <figure class="slide is-active" role="group" aria-label="第 1 张，共 3 张">
+                        <img src="assets/look2.jpg" alt="楼梯间中的大地色系多人穿搭大片">
+                        <figcaption class="slide-caption"><b>Look 01</b>灰棕 / 米白 / 军绿 / 黑色叠穿</figcaption>
+                    </figure>
+                    <figure class="slide" role="group" aria-label="第 2 张，共 3 张">
+                        <img src="assets/look3.jpg" alt="木桌上叠放的卡其色衣物与挂放的基础款">
+                        <figcaption class="slide-caption"><b>Look 02</b>卡其 / 米白 / 丹宁 —— 基础款的并置</figcaption>
+                    </figure>
+                    <figure class="slide" role="group" aria-label="第 3 张，共 3 张">
+                        <img src="assets/look1.jpg" alt="暖调外套与蓝天背景的穿搭小样">
+                        <figcaption class="slide-caption"><b>Look 03</b>暖棕 / 天蓝 —— 整套造型的情绪点亮色</figcaption>
+                    </figure>
+                </div>
+
+                <div class="carousel-ui">
+                    <div class="carousel-dots" id="carouselDots" aria-label="切换图片">
+                        <button class="dot is-active" type="button" aria-label="第 1 张"></button>
+                        <button class="dot" type="button" aria-label="第 2 张"></button>
+                        <button class="dot" type="button" aria-label="第 3 张"></button>
+                    </div>
+
+                    <div class="carousel-right">
+                        <span class="carousel-count"><b id="slideNow">01</b> / 03</span>
+                        <button class="nav-btn" type="button" id="slidePrev" aria-label="上一张">←</button>
+                        <button class="nav-btn" type="button" id="slideNext" aria-label="下一张">→</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 品牌色滚动条 ===== -->
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-track">
+                <span>米白 OFF WHITE</span><span>·</span><span>卡其 KHAKI</span><span>·</span><span>灰棕 TAUPE</span><span>·</span><span>藏青 NAVY</span><span>·</span><span>牛仔蓝 DENIM</span><span>·</span><span>墨黑 INK</span><span>·</span>
+                <span>米白 OFF WHITE</span><span>·</span><span>卡其 KHAKI</span><span>·</span><span>灰棕 TAUPE</span><span>·</span><span>藏青 NAVY</span><span>·</span><span>牛仔蓝 DENIM</span><span>·</span><span>墨黑 INK</span><span>·</span>
+            </div>
+        </div>
+
+        <!-- ===== 数据条（数字滚动） ===== -->
+        <section class="stats" aria-label="衣橱数据">
+            <div class="container stats-inner">
+                <div class="stat">
+                    <strong data-count="3">0</strong>
+                    <span>套日常造型</span>
+                </div>
+                <div class="stat">
+                    <strong data-count="12">0</strong>
+                    <span>件基础单品</span>
+                </div>
+                <div class="stat">
+                    <strong data-count="6">0</strong>
+                    <span>种核心色</span>
+                </div>
+                <div class="stat">
+                    <strong data-count="100">0</strong>
+                    <span>% 可互相组合</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 01 穿搭理念（设计规范） ===== -->
+        <section id="philosophy" class="section container">
+            <div class="section-head">
+                <p class="section-index">01</p>
+                <div>
+                    <p class="eyebrow">Design System · 设计规范</p>
+                    <h2>先定调性，再搭衣服</h2>
+                    <p class="section-sub">把这套衣橱当成一个系统：先定色彩、面料、版型与配图规则，再落到每一套造型。下面三张卡片是整页的规范来源。</p>
+                </div>
+            </div>
+
+            <div class="grid-3 spec">
+                <article class="spec-card reveal">
+                    <h3>配色规范</h3>
+                    <ul class="swatches">
+                        <li style="--c:#f4f0e9" title="米白"></li>
+                        <li style="--c:#c9b89a" title="卡其"></li>
+                        <li style="--c:#8a7457" title="灰棕"></li>
+                        <li style="--c:#4c5a6b" title="藏青"></li>
+                        <li style="--c:#5b7a8a" title="牛仔蓝"></li>
+                        <li style="--c:#2e2a24" title="墨黑"></li>
+                    </ul>
+                    <p>低饱和大地色为主，整体不超过三种主色，用黑白灰做过渡，保证搭配统一。</p>
+                </article>
+
+                <article class="spec-card reveal">
+                    <h3>面料与版型</h3>
+                    <ul class="dot-list">
+                        <li>棉、麻、针织与垂感面料，质感朴素不张扬</li>
+                        <li>宽松直筒、落肩廓形，留出活动余量</li>
+                        <li>领口、袖口做干净收口，避免多余装饰</li>
+                    </ul>
+                </article>
+
+                <article class="spec-card reveal">
+                    <h3>配图风格</h3>
+                    <ul class="dot-list">
+                        <li>自然光、低对比、接近纪实摄影</li>
+                        <li>背景优先水泥、原木、素墙等中性场景</li>
+                        <li>人物姿态放松，强调真实日常感</li>
+                    </ul>
+                </article>
+            </div>
+
+        </section>
+
+        <!-- ===== 02 本季系列（卡片网格 + hover 遮罩） ===== -->
+        <section id="collection" class="section section-alt">
+            <div class="container">
+                <div class="section-head">
+                    <p class="section-index">02</p>
+                    <div>
+                        <p class="eyebrow">Collection · 本季系列</p>
+                        <h2>三套日常造型</h2>
+                    </div>
+                </div>
+
+                <div class="grid-3 cards">
+                    <article class="card reveal">
+                        <div class="card-media">
+                            <img src="assets/look1.jpg" alt="暖调外套与蓝天背景的穿搭">
+                            <span class="card-num">N°01</span>
+                            <div class="card-overlay">
+                                <span class="tag">Inspiration</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3>暖阳外套</h3>
+                            <p>暖调外套搭配清透底色，作为整套造型的情绪起点，点亮偏素的基础衣柜。</p>
+                            <p class="card-meta">色调 · 暖棕 / 天蓝</p>
+                        </div>
+                    </article>
+
+                    <article class="card reveal">
+                        <div class="card-media">
+                            <img src="assets/look3.jpg" alt="衣架上整齐排列的素色日常衣物">
+                            <span class="card-num">N°02</span>
+                            <div class="card-overlay">
+                                <span class="tag">Wardrobe</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3>基础衣橱</h3>
+                            <p>灰、白、牛仔蓝、藏青与卡其并排挂放，互相之间都能混搭，减少出门的选择成本。</p>
+                            <p class="card-meta">品类 · 衬衫 / 外套 / 针织 / 牛仔</p>
+                        </div>
+                    </article>
+
+                    <article class="card reveal">
+                        <div class="card-media">
+                            <img src="assets/look2.jpg" alt="楼梯间叠穿造型时装大片">
+                            <span class="card-num">N°03</span>
+                            <div class="card-overlay">
+                                <span class="tag">Outfit</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h3>叠穿层次</h3>
+                            <p>白 T 与阔腿裤、收腰长裙、宽松大衣层层组合，用廓形差做出层次，配色依旧克制。</p>
+                            <p class="card-meta">场景 · 通勤 / 街拍 / 日常出街</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 03 衣橱细节（不对称图文） ===== -->
+        <section id="detail" class="section container">
+            <div class="detail">
+                <figure class="detail-media reveal">
+                    <img src="assets/look3.jpg" alt="木桌上叠放的卡其色衣物与挂放的基础款">
+                    <span class="detail-frame" aria-hidden="true"></span>
+                </figure>
+                <div class="detail-text reveal">
+                    <p class="section-index">03</p>
+                    <p class="eyebrow">Details · 衣橱细节</p>
+                    <h2>把衣服挂整齐，搭配就成功了一半</h2>
+                    <p>一个耐看的日常衣橱，核心不是单品多，而是基础款之间能够互相承接。收纳时按颜色由浅到深排列，穿的时候一眼就能看到可以组合的下装与外套。</p>
+                    <ul class="dot-list">
+                        <li>上衣、外套、下装分区挂放，常穿款留在视线高度</li>
+                        <li>叠好的针织与裤装放在托盘上，方便拿取与归位</li>
+                        <li>每季只替换少量亮色单品，基础框架保持稳定</li>
+                    </ul>
+                    <a href="#collection" class="text-link">回看本季系列 →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 04 一周搭配（标签切换） ===== -->
+        <section id="week" class="section section-alt">
+            <div class="container">
+                <div class="section-head">
+                    <p class="section-index">04</p>
+                    <div>
+                        <p class="eyebrow">Weekly Plan · 一周搭配</p>
+                        <h2>七天不重样，也不用早起思考</h2>
+                        <p class="section-sub">把同一批基础款拆成七套。点开任意一天，可以看到当天的场合、主色与单品清单。</p>
+                    </div>
+                </div>
+
+                <div class="week-tabs" role="tablist" aria-label="一周搭配">
+                    <button class="week-tab is-active" type="button" role="tab" aria-selected="true" data-week="mon">周一</button>
+                    <button class="week-tab" type="button" role="tab" aria-selected="false" data-week="tue">周二</button>
+                    <button class="week-tab" type="button" role="tab" aria-selected="false" data-week="wed">周三</button>
+                    <button class="week-tab" type="button" role="tab" aria-selected="false" data-week="thu">周四</button>
+                    <button class="week-tab" type="button" role="tab" aria-selected="false" data-week="fri">周五</button>
+                    <button class="week-tab" type="button" role="tab" aria-selected="false" data-week="sat">周六</button>
+                    <button class="week-tab" type="button" role="tab" aria-selected="false" data-week="sun">周日</button>
+                </div>
+
+                <div class="week-panel is-active" data-week="mon">
+                    <div>
+                        <p class="week-label">MONDAY · 通勤开场</p>
+                        <h3>藏青西装外套 + 白衬衫 + 卡其直筒裤</h3>
+                        <ul class="dot-list">
+                            <li>外套选微落肩，内搭白衬衫只扣三颗扣子</li>
+                            <li>裤脚留一指宽度，配深棕乐福鞋</li>
+                            <li>主色：藏青 / 米白 / 卡其</li>
+                        </ul>
+                    </div>
+                    <p class="week-note">周一需要一点正式感，但不必用力。用一个深色压住整体，其他单品保持浅色，走进办公室就不会显得刻意。</p>
+                </div>
+
+                <div class="week-panel" data-week="tue">
+                    <div>
+                        <p class="week-label">TUESDAY · 会议日</p>
+                        <h3>灰棕针织 + 深色阔腿裤 + 细皮带</h3>
+                        <ul class="dot-list">
+                            <li>针织选细针距，塞进裤腰更利落</li>
+                            <li>阔腿裤垂感要好，坐下不起明显折痕</li>
+                            <li>主色：灰棕 / 炭黑</li>
+                        </ul>
+                    </div>
+                    <p class="week-note">开会时人大多是坐着的，衣服的“坐姿状态”比站立更重要。垂感面料能保持一整天的线条。</p>
+                </div>
+
+                <div class="week-panel" data-week="wed">
+                    <div>
+                        <p class="week-label">WEDNESDAY · 外勤</p>
+                        <h3>军绿工装外套 + 白 T + 直筒牛仔</h3>
+                        <ul class="dot-list">
+                            <li>工装外套口袋多，随身小物不用另带包</li>
+                            <li>牛仔裤选原色或浅洗，避免大面积破洞</li>
+                            <li>主色：军绿 / 米白 / 牛仔蓝</li>
+                        </ul>
+                    </div>
+                    <p class="week-note">外勤要走路，鞋和裤脚是关键。裤长刚好盖住鞋面一半，行动起来最不容易显拖沓。</p>
+                </div>
+
+                <div class="week-panel" data-week="thu">
+                    <div>
+                        <p class="week-label">THURSDAY · 轻正式</p>
+                        <h3>米白长裙 + 暖棕开衫 + 细带凉鞋</h3>
+                        <ul class="dot-list">
+                            <li>长裙到脚踝上三指，露一点脚背更轻盈</li>
+                            <li>开衫只系中间一颗扣子，形成纵向线条</li>
+                            <li>主色：米白 / 暖棕</li>
+                        </ul>
+                    </div>
+                    <p class="week-note">同一件开衫，系满扣子和只系一颗，是两种气质。留白比堆叠更耐看。</p>
+                </div>
+
+                <div class="week-panel" data-week="fri">
+                    <div>
+                        <p class="week-label">FRIDAY · 轻松日</p>
+                        <h3>白 T + 阔腿牛仔 + 帆布鞋</h3>
+                        <ul class="dot-list">
+                            <li>白 T 选稍厚克重，不贴身也不透</li>
+                            <li>牛仔卷两道裤脚，露出脚踝</li>
+                            <li>主色：米白 / 牛仔蓝</li>
+                        </ul>
+                    </div>
+                    <p class="week-note">最基础的一套，靠版型取胜：上衣短一点、裤子宽一点，比例就出来了。</p>
+                </div>
+
+                <div class="week-panel" data-week="sat">
+                    <div>
+                        <p class="week-label">SATURDAY · 城市漫步</p>
+                        <h3>卡其风衣 + 条纹衬衫 + 白球鞋</h3>
+                        <ul class="dot-list">
+                            <li>风衣长度到小腿中部，走路时有摆动感</li>
+                            <li>条纹选细条、低对比，远看更像纯色</li>
+                            <li>主色：卡其 / 米白 / 藏青</li>
+                        </ul>
+                    </div>
+                    <p class="week-note">周末可以稍微放松廓形，风衣敞开穿，让里外的颜色差形成层次。</p>
+                </div>
+
+                <div class="week-panel" data-week="sun">
+                    <div>
+                        <p class="week-label">SUNDAY · 收纳与规划</p>
+                        <h3>整理衣橱，排出下一周的七套</h3>
+                        <ul class="dot-list">
+                            <li>按颜色由浅到深重新排列挂放顺序</li>
+                            <li>把下周要穿的三套提前挂在一起</li>
+                            <li>检查起球、掉扣、需要送洗的单品</li>
+                        </ul>
+                    </div>
+                    <p class="week-note">衣橱的秩序感会直接影响第二天的效率。花二十分钟，换一整周不慌。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 05 面料与质感（纯 CSS 纹理） ===== -->
+        <section id="fabric" class="section container">
+            <div class="section-head">
+                <p class="section-index">05</p>
+                <div>
+                    <p class="eyebrow">Fabric · 面料与质感</p>
+                    <h2>颜色对了，还差一层手感</h2>
+                    <p class="section-sub">同样是米白，棉、麻、针织、丹宁在光下的表现完全不同。选面料，本质上是在选光。</p>
+                </div>
+            </div>
+
+            <div class="grid-3 materials">
+                <article class="material reveal">
+                    <div class="material-swatch swatch-linen" aria-hidden="true"></div>
+                    <div class="material-body">
+                        <h3>棉麻 · Linen</h3>
+                        <p>哑光、有细微肌理，褶皱本身就成立。适合衬衫、阔腿裤，越洗越软。</p>
+                        <p class="card-meta">建议 · 春夏 / 通勤</p>
+                    </div>
+                </article>
+
+                <article class="material reveal">
+                    <div class="material-swatch swatch-knit" aria-hidden="true"></div>
+                    <div class="material-body">
+                        <h3>细针织 · Knit</h3>
+                        <p>柔和的漫反射，能把大地色衬得更暖。细针距显利落，粗针距更松弛。</p>
+                        <p class="card-meta">建议 · 秋冬 / 叠穿</p>
+                    </div>
+                </article>
+
+                <article class="material reveal">
+                    <div class="material-swatch swatch-denim" aria-hidden="true"></div>
+                    <div class="material-body">
+                        <h3>丹宁 · Denim</h3>
+                        <p>硬挺的骨架感，是柔软针织最好的对照。深浅两色各一条，四季都能用。</p>
+                        <p class="card-meta">建议 · 全年 / 日常</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== 06 常见问题（折叠面板） ===== -->
+        <section id="faq" class="section section-alt">
+            <div class="container faq-wrap">
+                <div class="section-head">
+                    <p class="section-index">06</p>
+                    <div>
+                        <p class="eyebrow">Q &amp; A · 常见问题</p>
+                        <h2>关于大地色，最常被问到的几件事</h2>
+                    </div>
+                </div>
+
+                <div class="faq">
+                    <div class="faq-item">
+                        <button class="faq-q" type="button" aria-expanded="false">大地色会不会显土、显老？</button>
+                        <div class="faq-a"><p>关键在明度差。同一套里至少留一个明显更浅的单品（米白或燕麦色）做呼吸口，再用一个深色压住重心，中间色只做过渡，就不会糊成一片。</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" type="button" aria-expanded="false">衣橱里只有黑白灰，怎么加进来？</button>
+                        <div class="faq-a"><p>从配件开始：换一条卡其腰带、一双棕色乐福鞋，或一只帆布包。等习惯了，再把上装换成灰棕或燕麦色，成本最低。</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" type="button" aria-expanded="false">预算有限，先买哪三件？</button>
+                        <div class="faq-a"><p>一件合身的卡其直筒裤、一件米白衬衫、一条垂感阔腿裤。这三件能和大多数人已有的黑白灰上衣直接组合，使用频率最高。</p></div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-q" type="button" aria-expanded="false">换季收纳有顺序吗？</button>
+                        <div class="faq-a"><p>先按“当季 / 过季”分成两堆，再在上装里按颜色由浅到深挂放，下装叠成统一宽度放进托盘。常穿的三套留在最顺手的位置。</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 07 读者留言 ===== -->
+        <section id="voices" class="section container">
+            <div class="section-head">
+                <p class="section-index">07</p>
+                <div>
+                    <p class="eyebrow">Voices · 留言</p>
+                    <h2>试过之后，他们说</h2>
+                </div>
+            </div>
+
+            <div class="quotes">
+                <blockquote class="quote reveal">
+                    <p>原来不用买新衣服，把现有的白 T、牛仔和一件卡其外套重新排一下，出门就不慌了。</p>
+                    <footer>林 · 大一</footer>
+                </blockquote>
+                <blockquote class="quote reveal">
+                    <p>最喜欢“一周七套”那部分，周日晚上照着挂好，早上真的省了十分钟。</p>
+                    <footer>周 · 实习上班族</footer>
+                </blockquote>
+                <blockquote class="quote reveal">
+                    <p>色卡那六个颜色拿去拍产品图也很好用，背景换成米白，画面立刻干净了。</p>
+                    <footer>陈 · 摄影爱好者</footer>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- ===== 08 订阅 ===== -->
+        <section id="subscribe" class="subscribe">
+            <div class="container subscribe-inner">
+                <div>
+                    <p class="eyebrow">Newsletter · 每月一封</p>
+                    <h2>每月一封，只聊配色和搭配</h2>
+                    <p class="section-sub">不推送促销，不发广告。只在新一季的色卡整理好时通知你一次。</p>
+                </div>
+                <form class="subscribe-form" id="subscribeForm" novalidate>
+                    <label class="sr-only" for="email">邮箱地址</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email">
+                    <button class="btn btn-solid" type="submit">订阅</button>
+                    <p class="form-hint" id="formHint" role="status"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== 页脚 ===== -->
+    <footer id="contact" class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand-block">
+                <p class="brand-name footer-brand">LOW CLOSET</p>
+                <p>网页设计课程 · 个人作业<br>HTML / CSS / JavaScript 三分离重构</p>
+            </div>
+            <ul class="footer-links">
+                <li><a href="#philosophy">穿搭理念</a></li>
+                <li><a href="#collection">本季系列</a></li>
+                <li><a href="#detail">衣橱细节</a></li>
+                <li><a href="#week">一周搭配</a></li>
+            </ul>
+            <p class="copyright">© <span id="year"></span> 个人课程作业 · 仅用于课堂展示</p>
+        </div>
+    </footer>
+
+    <!-- 返回顶部 -->
+    <button id="backTop" class="back-top" aria-label="返回顶部">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
